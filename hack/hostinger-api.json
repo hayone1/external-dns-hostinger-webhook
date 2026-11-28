@@ -577,6 +577,53 @@
       },
       "type": "array"
     },
+    "Domains.V1.Domain.DomainContactVerificationChannelResource": {
+      "properties": {
+        "ends_at": {
+          "format": "date-time",
+          "nullable": true,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "verified",
+            "suspended"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Domains.V1.Domain.DomainContactVerificationResource": {
+      "properties": {
+        "contact_name": {
+          "nullable": true,
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Domains.V1.Domain.DomainContactVerificationChannelResource"
+            }
+          ]
+        },
+        "email": {
+          "nullable": true,
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Domains.V1.Domain.DomainContactVerificationChannelResource"
+            }
+          ]
+        },
+        "phone": {
+          "nullable": true,
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Domains.V1.Domain.DomainContactVerificationChannelResource"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Domains.V1.Domain.DomainExtendedResource": {
       "properties": {
         "60_days_lock_expires_at": {
@@ -592,6 +639,14 @@
             "type": "array"
           },
           "type": "array"
+        },
+        "contact_verification": {
+          "nullable": true,
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Domains.V1.Domain.DomainContactVerificationResource"
+            }
+          ]
         },
         "created_at": {
           "format": "date-time",
@@ -657,13 +712,14 @@
         "status": {
           "enum": [
             "active",
-            "pending_setup",
-            "expired",
             "requested",
-            "pending_verification",
-            "deleted",
+            "pending_delete",
+            "expired",
             "suspended",
-            "failed"
+            "failed",
+            "restoring",
+            "transferring",
+            "unknown"
           ],
           "type": "string"
         },
@@ -711,6 +767,27 @@
             "free_domain",
             "domain_transfer",
             "free_domain_transfer"
+          ],
+          "type": "string"
+        },
+        "verification": {
+          "nullable": true,
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Domains.V1.Domain.DomainVerificationResource"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Domains.V1.Domain.DomainVerificationResource": {
+      "properties": {
+        "type": {
+          "enum": [
+            "manual_review",
+            "sms_code",
+            "contact_verification"
           ],
           "type": "string"
         }
